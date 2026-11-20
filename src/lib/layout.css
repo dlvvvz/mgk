@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@source "../src";
+
+@font-face {
+    font-family: 'roboto';
+    src: url('./assets/roboto.ttf');
+}
+
+
+@theme {
+    --font-roboto: 'Roboto', sans-serif;
+
+
+}
+
+@layer base {
+    *{
+        @apply scrollbar-none;
+    }
+    body {
+        @apply min-h-screen flex flex-col font-roboto;
+    }
+    input, textarea {
+        @apply p-1 outline-none;
+    }
+}
