@@ -1,7 +1,10 @@
 <script lang="ts">
     import background from '#lib/assets/background.png'
-    import 'altcha';
-    import "altcha/i18n/ru";
+    import { onMount } from 'svelte'
+    onMount(async () => {
+        await import("altcha")
+        await import("altcha/i18n/ru")
+    })
 </script>
 
 <div class="flex-1 bg-cover bg-bottom flex justify-center items-center" style="background-image: url({background})">

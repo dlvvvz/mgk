@@ -1,7 +1,8 @@
+import tailwindcss from '@tailwindcss/vite'
 import adapter from '@sveltejs/adapter-auto';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
-import tailwindcss from '@tailwindcss/vite'
+
 
 export default defineConfig({
 	plugins: [
@@ -19,8 +20,12 @@ export default defineConfig({
 			adapter: adapter()
 		}),
 	],
+	optimizeDeps: {
+		include: ['altcha', 'altcha/i18n/ru']
+	},
 	server: {
-		host: '0.0.0.0',
-		allowedHosts: ['2an7u4-94-51-58-90.a.2na.am']
+		warmup: {
+			clientFiles: ['./src/routes/**/*.svelte', './src/lib/**/*.{svelte,css}']
+		}
 	}
 });
